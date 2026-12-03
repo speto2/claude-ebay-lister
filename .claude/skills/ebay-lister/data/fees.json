@@ -1,0 +1,92 @@
+{
+  "marketplace": "EBAY_US",
+  "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+  "store_rates_source_url": "https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees",
+  "last_verified": "2026-12-03",
+  "verification_note": "No-store rates and the fee base verified against eBay's help page on 2026-12-03. Store rates verified only for the default category (Basic store and above). Re-check eBay's fee pages and update last_verified (YYYY-MM-DD) when rates change.",
+  "fvf_base": "item price + handling + shipping charged + sales tax + other fees (fees.py has no handling input, so it uses price + shipping charged + tax)",
+  "per_order_fee": {
+    "threshold": 10.00,
+    "at_or_below": 0.30,
+    "above": 0.40
+  },
+  "international_fee_rate": 0.0165,
+  "discounted_store_subscriptions": ["basic", "premium", "anchor", "enterprise"],
+  "rate_spec_format": {
+    "marginal": "tiers: [{up_to, rate}], each rate applies only to the slice of the fee base up to up_to (null = no limit), like tax brackets.",
+    "whole_amount": "brackets: [{max_total, rate, per_order_fee}], the first bracket with fee_base <= max_total (inclusive; null = no limit) applies its rate to the WHOLE fee base. per_order_fee defaults to true. Totals are in cents, so 'below 150' is written max_total 149.99."
+  },
+  "notes": [
+    "Store subscription 'starter' is not in discounted_store_subscriptions because its discount is unverified; fees.py treats it as no discount.",
+    "A null store rate means unknown; fees.py falls back to the no_store rate and adds a warning.",
+    "The international fee is not charged when using eBay International Shipping; fees.py applies it only when --international is passed.",
+    "Promoted Listings fee base is unverified; fees.py assumes the same base as the final value fee.",
+    "The per-order fee applies per order (all items one buyer buys at checkout with the same shipping method); fees.py treats each call as one single-item order."
+  ],
+  "categories": {
+    "default": {
+      "label": "Most categories",
+      "verified": true,
+      "no_store": {
+        "type": "marginal",
+        "tiers": [{"up_to": 7500, "rate": 0.136}, {"up_to": null, "rate": 0.0235}]
+      },
+      "store": {
+        "type": "marginal",
+        "tiers": [{"up_to": 2500, "rate": 0.127}, {"up_to": null, "rate": 0.0235}]
+      }
+    },
+    "books_media": {
+      "label": "Books & Magazines, Movies & TV, Music (excluding vinyl)",
+      "verified": true,
+      "no_store": {
+        "type": "marginal",
+        "tiers": [{"up_to": 7500, "rate": 0.153}, {"up_to": null, "rate": 0.0235}]
+      },
+      "store": null
+    },
+    "trading_cards": {
+      "label": "Sports and non-sport trading cards, collectible card games, comic books",
+      "verified": true,
+      "no_store": {
+        "type": "marginal",
+        "tiers": [{"up_to": 7500, "rate": 0.1325}, {"up_to": null, "rate": 0.0235}]
+      },
+      "store": null
+    },
+    "jewelry": {
+      "label": "Jewelry & Watches (excluding the Watches, Parts & Accessories subcategory)",
+      "verified": true,
+      "no_store": {
+        "type": "whole_amount",
+        "brackets": [{"max_total": 5000, "rate": 0.15}, {"max_total": null, "rate": 0.09}]
+      },
+      "store": null
+    },
+    "watches": {
+      "label": "Watches, Parts & Accessories",
+      "verified": true,
+      "no_store": {
+        "type": "marginal",
+        "tiers": [
+          {"up_to": 1000, "rate": 0.15},
+          {"up_to": 7500, "rate": 0.065},
+          {"up_to": null, "rate": 0.03}
+        ]
+      },
+      "store": null
+    },
+    "athletic_shoes": {
+      "label": "Men's and women's athletic shoes",
+      "verified": true,
+      "no_store": {
+        "type": "whole_amount",
+        "brackets": [
+          {"max_total": 149.99, "rate": 0.136, "per_order_fee": true},
+          {"max_total": null, "rate": 0.08, "per_order_fee": false}
+        ]
+      },
+      "store": null
+    }
+  }
+}

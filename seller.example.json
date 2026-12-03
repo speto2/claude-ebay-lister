@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to seller.local.json (gitignored) or let the skill create it on first run.",
+  "ship_from_zip": "00000",
+  "country": "US",
+  "marketplace": "EBAY_US",
+  "store_subscription": "none",
+  "default_carrier": "usps",
+  "est_buyer_sales_tax_rate": 0.07,
+  "default_handling_days": 1,
+  "returns_policy": "30 days, buyer pays return shipping"
+}

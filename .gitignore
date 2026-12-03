@@ -1,0 +1,32 @@
+# Secrets: eBay API keys
+.env
+.env.*
+!.env.example
+
+# Personal seller settings (ZIP code, store tier, etc.)
+*.local.json
+
+# Personal notes: open/unverified items from the build
+UNVERIFIED.md
+
+# Cached OAuth tokens and other runtime state
+.cache/
+
+# Your listings, photos and sales log are personal data
+listings/*
+!listings/.gitkeep
+
+# Claude Code per-user settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
