@@ -1,6 +1,6 @@
 ---
 name: ebay-lister
-description: Identify an item, price it from comparable sales, and draft a ready-to-paste eBay listing (title, item specifics, condition notes, description, shipping, Best Offer settings, fee and profit estimate). Use when the user wants to list, sell, price, or "figure out what this is worth" on eBay, asks for comps or sold prices, wants a listing title or description written, wants to choose auction vs Buy It Now, or says "mark X sold at $Y". The skill never posts to eBay.
+description: Identify an item, price it from comparable sales, and draft a ready-to-paste eBay listing (title, item specifics, condition notes, description, shipping, Best Offer settings, fee and profit estimate). Use when the user wants to list, sell, price, or "figure out what this is worth" on eBay, asks for comps or sold prices, wants a listing title or description written, wants to choose auction vs Buy It Now, or says "mark X sold at $Y". The skill never posts to eBay or buys anything.
 argument-hint: "[item description or photo folder]"
 ---
 
@@ -30,7 +30,9 @@ Run any script with `-h` if unsure of a flag. Do not invent flags.
 - Describe condition only from what the user said or what is visible in photos. Disclose every flaw you find.
 - Never store eBay seller usernames, buyer names, or the user's address in drafts, `comps.json`, or the log. Keep only item facts, price, date, and URL.
 - Never publish contact info, external links, or active content (scripts, iframes, forms) in a description.
-- The user reviews and posts the listing. This skill never posts, bids, buys, or messages anyone on eBay.
+- Never buy, bid on, or pay for anything, on eBay or any other site. Do not click or submit Buy It Now, Place bid, Make offer, Add to cart, Checkout, or Pay; do not accept or counter offers; do not purchase shipping labels, store subscriptions, or promoted listings.
+- Do not post, revise, or end listings, and do not message anyone. The user reviews and posts the listing.
+- If a step would spend money or commit the user to anything, stop and tell the user instead.
 - Do not hardcode shipping rates or fee rates in your answers; look them up or use `fees.py`, and say when a figure is an estimate.
 
 ## Step 0: Setup check (once per session)
