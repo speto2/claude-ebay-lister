@@ -68,10 +68,11 @@ Run any script with `-h` if unsure of a flag. Do not invent flags.
 
 Load `references/pricing-method.md` and `references/price-sources.md`.
 
-1. Active listings (the asking market): `ebay_api.py search --q "<query>"`, adding `--condition`, `--gtin`, `--category-id` when known. Page with `--limit` and `--offset` if `total` is large. Browser-only mode: use the browser tool on eBay search.
+1. Active listings (the asking market): `ebay_api.py search --q "<query>" --zip <ship_from_zip>`, adding `--condition`, `--gtin`, `--category-id` when known. Always pass `--zip` with `ship_from_zip` from `seller.local.json`: without it, `shipping` and `total_price` are null for calculated-shipping listings and only free shipping shows. The ZIP sets the buyer location, so shipping is quoted to a buyer near the seller; treat it as a rough figure. Page with `--limit` and `--offset` if `total` is large. Browser-only mode: use the browser tool on eBay search.
 2. Sold listings (what buyers actually paid): this is the most important evidence and the API does not provide it.
-   - Browser tool on eBay's search with the Sold and Completed filters (URL parameters `LH_Sold=1&LH_Complete=1`; sold results cover about the last 90 days).
-   - Terapeak / Product Research, if the user has Seller Hub access: best when Best Offers are common, because it reportedly shows the real accepted price. See `references/pricing-method.md` for how to reach it.
+   - Browser tool on eBay's search with the Sold and Completed filters (URL parameters `LH_Sold=1&LH_Complete=1`). The user must be signed in to eBay in that browser: signed out, the page redirects to `signin.ebay.com`. If it does, ask the user to sign in; never type their password.
+   - Read each card's sold date: results are not limited to 90 days, so drop or down-weight older rows. On cards with two amounts (`$203.99$239.99`) the first is the sold price. Skip price-range cards. `references/pricing-method.md` has the card details.
+   - Terapeak / Product Research, if the user has turned Seller Hub on: gives eBay's own sell-through and average sold price, filtered by category and condition through the URL. Rows are per listing (average price times quantity), not per sale. See `references/pricing-method.md` for the URL and how to record rows.
    - Otherwise ask the user to paste sold results or screenshots.
 3. Other sources per category (Swappa, StockX, Discogs, PriceCharting, TCGplayer, Mercari, retail/MSRP): use web search or the browser, following `references/price-sources.md`. Note whether each number is an asking price or a sold price.
 4. While collecting, record for each comp: price, shipping (`0` for free, `null` if unknown), condition, date, URL, and flags `best_offer_accepted` (sold listing shows a struck-through price with "Best Offer accepted": the real price is lower and unknown), `is_lot` (multi-item, bundle), and parts or damaged listings (condition `for_parts`). Do not copy seller usernames.
